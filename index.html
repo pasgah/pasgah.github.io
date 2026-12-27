@@ -1,93 +1,303 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وبلاگ ایندکس</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فید مطالب وبلاگ بلاندر</title>
+  <meta name="description" content="فهرست تازه‌ترین مطالب وبلاگ بلاندر؛ تاریخ، فرهنگ، سیاست و داستان‌های تاریخی.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://blunder.ir" crossorigin>
 
-  body {
-    font-family: 'Vazirmatn', system-ui, sans-serif;
-    background: #fbf8f3;
-    color: #2c2419;
-    line-height: 2;
-    font-size: 16px;
-    padding: 60px 24px;
-  }
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+    }
 
-  .wrap {
-    max-width: 640px;
-    margin: 0 auto;
-  }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-  h1 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #2c2419;
-    margin-bottom: 8px;
-  }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
 
-  .sub {
-    color: #8a7a63;
-    font-size: 0.9rem;
-    margin-bottom: 40px;
-  }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
 
-  ul {
-    list-style: none;
-  }
+    .wrap {
+      width: min(100% - 2rem, 860px);
+      margin-inline: auto;
+    }
 
-  li {
-    border-bottom: 1px solid #e8e0d3;
-  }
+    .site-header {
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, var(--bg));
+    }
 
-  li:last-child {
-    border-bottom: none;
-  }
+    .eyebrow {
+      margin: 0 0 .35rem;
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
 
-  a {
-    display: block;
-    padding: 18px 0;
-    color: #2c2419;
-    text-decoration: none;
-    transition: color 0.2s ease, padding 0.2s ease;
-  }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.3;
+    }
 
-  a:hover {
-    color: #a0522d;
-    padding-right: 6px;
-  }
+    .sub {
+      margin: .55rem 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
 
-  a .title {
-    font-size: 1.05rem;
-    font-weight: 500;
-    display: block;
-    margin-bottom: 4px;
-  }
+    .feed {
+      padding: 1.25rem 0 2.5rem;
+    }
 
-  a .date {
-    font-size: 0.82rem;
-    color: #8a7a63;
-  }
-</style>
+    .post {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post:last-child { border-bottom: 0; }
+
+    .post-title {
+      margin: 0 0 .55rem;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .post-title a { display: inline; }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem .85rem;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .tag {
+      padding: .12rem .55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #115e59;
+      font-size: .74rem;
+    }
+
+    .notice {
+      padding: 1rem 0;
+      color: var(--muted);
+    }
+
+    .notice a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer {
+      padding: 1.5rem 0 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .site-footer a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (min-width: 640px) {
+      .post {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .post-meta {
+        justify-content: flex-end;
+        padding-top: .3rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>آرشیو نوشته‌ها</h1>
-    <p class="sub">فهرست یادداشت‌ها به ترتیب تاریخ</p>
 
-    <ul>
-      <li>
-        <a href="قادسیه">
-          <span class="title">قادسیه</span>
-          <span class="date">۲۸ آذر ۱۴۰۳</span>
-        </a>
-      </li>
-    </ul>
-  </div>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">فید مطالب</p>
+      <h1>وبلاگ بلاندر</h1>
+      <p class="sub">
+        فهرست تازه‌ترین نوشته‌ها ·
+        <span id="count">در حال بارگذاری…</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript>
+      <p class="notice">
+        برای نمایش فید، جاوااسکریپت را فعال کن.
+        در غیر این صورت می‌توانی مستقیم به
+        <a href="https://blunder.ir/blog">وبلاگ</a>
+        بروی.
+      </p>
+    </noscript>
+
+    <p id="status" class="notice" role="status" aria-live="polite">
+      در حال بارگذاری فید…
+    </p>
+
+    <section id="feed" class="feed" aria-label="فهرست مطالب"></section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>
+      منبع داده:
+      <a href="https://blunder.ir/blog.json">blog.json</a>
+      ·
+      <a href="https://blunder.ir/blog">مشاهده وبلاگ</a>
+    </p>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // اول نسخهٔ محلی را امتحان می‌کند؛ اگر نبود، نسخهٔ اصلی را می‌خواند.
+      const DATA_SOURCES = [
+        './blog.json',
+        'https://blunder.ir/blog.json'
+      ];
+
+      const feedEl = document.getElementById('feed');
+      const statusEl = document.getElementById('status');
+      const countEl = document.getElementById('count');
+
+      const dateFormatter = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      function formatDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? '' : dateFormatter.format(date);
+      }
+
+      function renderPost(post) {
+        const article = document.createElement('article');
+        article.className = 'post';
+
+        const title = document.createElement('h2');
+        title.className = 'post-title';
+
+        const link = document.createElement('a');
+        link.href = post.url;
+        link.textContent = post.title || 'بدون عنوان';
+        link.rel = 'noopener';
+        title.appendChild(link);
+
+        const meta = document.createElement('div');
+        meta.className = 'post-meta';
+
+        if (post.date) {
+          const time = document.createElement('time');
+          time.dateTime = post.date;
+          time.textContent = formatDate(post.date);
+          meta.appendChild(time);
+        }
+
+        if (Array.isArray(post.tags)) {
+          for (const tag of post.tags) {
+            const tagEl = document.createElement('span');
+            tagEl.className = 'tag';
+            tagEl.textContent = tag;
+            meta.appendChild(tagEl);
+          }
+        }
+
+        article.append(title, meta);
+        return article;
+      }
+
+      async function loadPosts() {
+        let lastError;
+
+        for (const url of DATA_SOURCES) {
+          try {
+            const response = await fetch(url, { cache: 'no-cache' });
+
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data)) {
+              throw new Error('ساختار JSON معتبر نیست');
+            }
+
+            return data;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+
+        throw lastError;
+      }
+
+      loadPosts()
+        .then((posts) => {
+          const sorted = [...posts].sort(
+            (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+          );
+
+          feedEl.replaceChildren(...sorted.map(renderPost));
+
+          countEl.textContent = `${sorted.length.toLocaleString('fa-IR')} مطلب`;
+          statusEl.hidden = true;
+
+          if (sorted.length === 0) {
+            statusEl.hidden = false;
+            statusEl.textContent = 'هنوز مطلبی در فید نیست.';
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+
+          statusEl.textContent = 'بارگذاری فید ممکن نشد. ';
+
+          const link = document.createElement('a');
+          link.href = 'https://blunder.ir/blog';
+          link.textContent = 'مشاهده مستقیم وبلاگ';
+          statusEl.appendChild(link);
+        });
+    })();
+  </script>
+
 </body>
 </html>
